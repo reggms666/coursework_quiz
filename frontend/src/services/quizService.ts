@@ -1,0 +1,60 @@
+import type { Quiz, ScoreRecord } from '../types'
+
+const QUIZZES_KEY = 'quizzes'
+const RECORDS_KEY = 'records'
+
+export const quizService = {
+  // --- РАБОТА С ВИКТОРИНАМИ ---
+  
+  getQuizzes: (): Quiz[] => {
+    try {
+      const saved = localStorage.getItem(QUIZZES_KEY)
+
+      if (!saved) return []
+      
+      const parsed = JSON.parse(saved)
+
+      return Array.isArray(parsed) ? parsed : []
+    } catch (error) {
+      console.error('Ошибка чтения викторин из localStorage:', error)
+      localStorage.removeItem(QUIZZES_KEY) // Очищаем битые данные
+
+      return []
+    }
+  },
+
+  saveQuizzes: (quizzes: Quiz[]): void => {
+    try {
+      localStorage.setItem(QUIZZES_KEY, JSON.stringify(quizzes))
+    } catch (error) {
+      console.error('Ошибка сохранения викторин:', error)
+    }
+  },
+
+  // --- РАБОТА С РЕКОРДАМИ ---
+
+  getRecords: (): ScoreRecord[] => {
+    try {
+      const saved = localStorage.getItem(RECORDS_KEY)
+
+      if (!saved) return []
+      
+      const parsed = JSON.parse(saved)
+
+      return Array.isArray(parsed) ? parsed : []
+    } catch (error) {
+      console.error('Ошибка чтения рекордов из localStorage:', error)
+      localStorage.removeItem(RECORDS_KEY)
+
+      return []
+    }
+  },
+
+  saveRecords: (records: ScoreRecord[]): void => {
+    try {
+      localStorage.setItem(RECORDS_KEY, JSON.stringify(records))
+    } catch (error) {
+      console.error('Ошибка сохранения рекордов:', error)
+    }
+  }
+}
