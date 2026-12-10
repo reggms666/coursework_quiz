@@ -21,6 +21,7 @@ export const RoleSelectPage = () => {
 
   const handleAdminLogin = () => {
     if (password === 'admin123') {
+      sessionStorage.setItem('isAdmin', 'true')
       navigate('/admin')
     } else {
       alert('Неверный пароль администратора')
@@ -65,7 +66,6 @@ export const RoleSelectPage = () => {
               <Input label="Пароль" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Введите пароль" />
             </div>
             <div style={{ display: 'flex', gap: '10px', marginTop: '20px' }}>
-              {/* Добавили flex: 1, чтобы кнопки были одинаковой ширины и заняли весь ряд */}
               <Button onClick={handleAdminLogin} style={{ flex: 1 }}>Войти</Button>
               <Button variant="secondary" onClick={() => setMode('select')} style={{ flex: 1 }}>Назад</Button>
             </div>

@@ -2,7 +2,6 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
 
 import { quizService } from '../services/quizService'
-
 import type { Quiz, ScoreRecord } from '../types'
 
 interface QuizContextType {

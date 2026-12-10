@@ -18,9 +18,7 @@ export default tseslint.config(
       import: importPlugin
     },
     languageOptions: {
-      parserOptions: { 
-        ecmaFeatures: { jsx: true } 
-      }
+      parserOptions: { ecmaFeatures: { jsx: true } }
     },
     settings: {
       react: { version: 'detect' }
@@ -29,43 +27,32 @@ export default tseslint.config(
       ...react.configs.recommended.rules,
       ...reactHooks.configs.recommended.rules,
       'react/react-in-jsx-scope': 'off',
-      'react-refresh/only-export-components': 'warn',
-
+      'react-refresh/only-export-components': 'error',
+      
       'indent': ['error', 2],
       'semi': ['error', 'never'],
       'quotes': ['error', 'single'],
-
       'no-multiple-empty-lines': ['error', { max: 1, maxEOF: 0, maxBOF: 0 }],
       'padded-blocks': ['error', 'never'],
       'lines-between-class-members': ['error', 'always', { exceptAfterSingleLine: true }],
-
+      
       'padding-line-between-statements': [
         'error',
         { blankLine: 'always', prev: '*', next: 'return' },
         { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] }
+        { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+        { blankLine: 'always', prev: 'import', next: '*' },
+        { blankLine: 'any', prev: 'import', next: 'import' }
       ],
-
+      
       'import/order': [
         'error',
         {
-          groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index', 'object', 'type'],
+          groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index'],
           'newlines-between': 'always',
-          alphabetize: {
-            order: 'asc',
-            caseInsensitive: true
-          },
-          pathGroups: [
-            {
-              pattern: '**/*.css',
-              group: 'index',
-              position: 'after'
-            }
-          ],
-          pathGroupsExcludedImportTypes: ['type']
+          alphabetize: { order: 'asc', caseInsensitive: true }
         }
       ],
-
       '@typescript-eslint/no-explicit-any': 'error'
     }
   }

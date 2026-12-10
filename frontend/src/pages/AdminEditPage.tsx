@@ -4,7 +4,6 @@ import { Button, Input } from 'ui-library'
 
 import { Layout } from '../components/Layout'
 import { useQuiz } from '../context/QuizContext'
-
 import type { Question, QuestionType, QuizMode } from '../types'
 
 export const AdminEditPage = () => {

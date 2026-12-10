@@ -1,4 +1,3 @@
-// Добавлена кнопка "К списку викторин" над "Посмотреть рекорды"
 import { useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { Button, QuestionCard } from 'ui-library'
@@ -20,7 +19,20 @@ export const UserPlayPage = () => {
   const [currentIdx, setCurrentIdx] = useState(0)
   const [finished, setFinished] = useState(false)
 
-  if (!quiz) return <Layout isAuth><h2>Викторина не найдена</h2></Layout>
+  if (!quiz) {
+    return <Layout isAuth><h2>Викторина не найдена</h2></Layout>
+  }
+
+  if (quiz.questions.length === 0) {
+    return (
+      <Layout isAuth>
+        <div style={{ textAlign: 'center', padding: '40px', background: '#1f2937', borderRadius: '12px', border: '1px solid #374151' }}>
+          <h2>В этой викторине пока нет вопросов.</h2>
+          <Button onClick={() => navigate('/user')} style={{ marginTop: '20px' }}>Вернуться к списку</Button>
+        </div>
+      </Layout>
+    )
+  }
 
   const handleAnswer = (isCorrect: boolean) => {
     const newAnswers = [...answers]
@@ -43,15 +55,19 @@ export const UserPlayPage = () => {
   const handleNext = () => {
     const nextIdx = getNextUnansweredIndex()
     
-    if (nextIdx !== -1 && nextIdx !== currentIdx) setCurrentIdx(nextIdx)
-    else if (nextIdx === -1) finishQuiz()
-    else if (answers[currentIdx] !== null) finishQuiz()
+    if (nextIdx !== -1 && nextIdx !== currentIdx) {
+      setCurrentIdx(nextIdx)
+    } else if (nextIdx === -1) {
+      finishQuiz()
+    } else if (answers[currentIdx] !== null) {
+      finishQuiz()
+    }
   }
 
   const finishQuiz = () => {
     setFinished(true)
     const score = answers.filter(a => a === true).length
-
+    
     addRecord({
       id: Date.now().toString(),
       player: playerName || 'Неизвестный',
@@ -70,13 +86,12 @@ export const UserPlayPage = () => {
   return (
     <Layout isAuth>
       {finished ? (
-        <div style={{ textAlign: 'center', background: '#1f2937', padding: '60px 40px', borderRadius: '16px', border: '1px solid #374151' }}>
-          <h1 style={{ color: '#818cf8', marginBottom: '16px' }}>Викторина завершена!</h1>
-          <p style={{ fontSize: '24px', marginBottom: '40px' }}>Ваш результат: <strong style={{color: '#10b981'}}>{score} из {quiz.questions.length}</strong></p>
-          
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'center' }}>
-            <Button onClick={() => navigate('/records')} style={{ width: '250px' }}>Посмотреть рекорды</Button>
-            <Button variant="secondary" onClick={() => navigate('/user')} style={{ width: '250px' }}>К списку викторин</Button>
+        <div style={{ textAlign: 'center', background: '#1f2937', padding: '40px', borderRadius: '12px' }}>
+          <h1>Викторина завершена!</h1>
+          <p style={{ fontSize: '24px' }}>Ваш результат: <strong>{score} из {quiz.questions.length}</strong></p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'center', marginTop: '24px' }}>
+            <Button onClick={() => navigate('/records')}>Посмотреть рекорды</Button>
+            <Button variant="secondary" onClick={() => navigate('/user')}>К списку викторин</Button>
           </div>
         </div>
       ) : (
@@ -92,7 +107,7 @@ export const UserPlayPage = () => {
             onAnswer={handleAnswer} 
           />
           
-          <div style={{ marginTop: '24px', display: 'flex', justifyContent: 'center', gap: '16px' }}>
+          <div style={{ marginTop: '20px', display: 'flex', justifyContent: 'center', gap: '16px' }}>
             {!isCurrentAnswered && canSkip && (
               <Button variant="secondary" onClick={handleNext}>Пропустить</Button>
             )}

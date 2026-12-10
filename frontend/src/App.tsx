@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 
 import { QuizProvider } from './context/QuizContext'
 import { AdminEditPage } from './pages/AdminEditPage'
@@ -10,21 +10,24 @@ import { RoleSelectPage } from './pages/RoleSelectPage'
 import { UserHomePage } from './pages/UserHomePage'
 import { UserPlayPage } from './pages/UserPlayPage'
 
+const AdminRoute = ({ children }: { children: React.ReactNode }) => {
+  const isAdmin = sessionStorage.getItem('isAdmin') === 'true'
+
+  return isAdmin ? <>{children}</> : <Navigate to="/login" replace />
+}
+
 const App = () => (
   <QuizProvider>
     <BrowserRouter>
       <Routes>
-        {/* Новые страницы */}
         <Route path="/" element={<LandingPage />} />
         <Route path="/how-to-play" element={<HowToPlayPage />} />
-        
-        {/* Вход и роли */}
         <Route path="/login" element={<RoleSelectPage />} />
         
-        {/* Маршруты администратора */}
-        <Route path="/admin" element={<AdminHomePage />} />
-        <Route path="/admin/edit" element={<AdminEditPage />} />
-        <Route path="/admin/edit/:id" element={<AdminEditPage />} />
+        {/* Защищенные маршруты админа */}
+        <Route path="/admin" element={<AdminRoute><AdminHomePage /></AdminRoute>} />
+        <Route path="/admin/edit" element={<AdminRoute><AdminEditPage /></AdminRoute>} />
+        <Route path="/admin/edit/:id" element={<AdminRoute><AdminEditPage /></AdminRoute>} />
 
         {/* Маршруты игрока */}
         <Route path="/user" element={<UserHomePage />} />

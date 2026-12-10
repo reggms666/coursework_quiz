@@ -10,6 +10,7 @@ interface LayoutProps {
 export const Layout = ({ children, hideLogout = false, isAuth = false }: LayoutProps) => {
   const handleLogout = () => {
     sessionStorage.removeItem('playerName')
+    sessionStorage.removeItem('isAdmin')
     window.location.href = '/'
   }
 

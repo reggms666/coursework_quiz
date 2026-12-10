@@ -4,8 +4,6 @@ const QUIZZES_KEY = 'quizzes'
 const RECORDS_KEY = 'records'
 
 export const quizService = {
-  // --- РАБОТА С ВИКТОРИНАМИ ---
-  
   getQuizzes: (): Quiz[] => {
     try {
       const saved = localStorage.getItem(QUIZZES_KEY)
@@ -17,7 +15,7 @@ export const quizService = {
       return Array.isArray(parsed) ? parsed : []
     } catch (error) {
       console.error('Ошибка чтения викторин из localStorage:', error)
-      localStorage.removeItem(QUIZZES_KEY) // Очищаем битые данные
+      localStorage.removeItem(QUIZZES_KEY)
 
       return []
     }
@@ -28,10 +26,9 @@ export const quizService = {
       localStorage.setItem(QUIZZES_KEY, JSON.stringify(quizzes))
     } catch (error) {
       console.error('Ошибка сохранения викторин:', error)
+      alert('Не удалось сохранить викторину. Возможно, переполнено хранилище браузера.')
     }
   },
-
-  // --- РАБОТА С РЕКОРДАМИ ---
 
   getRecords: (): ScoreRecord[] => {
     try {
@@ -55,6 +52,7 @@ export const quizService = {
       localStorage.setItem(RECORDS_KEY, JSON.stringify(records))
     } catch (error) {
       console.error('Ошибка сохранения рекордов:', error)
+      alert('Не удалось сохранить рекорд. Возможно, переполнено хранилище браузера.')
     }
   }
 }

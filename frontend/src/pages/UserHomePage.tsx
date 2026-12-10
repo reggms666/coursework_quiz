@@ -4,7 +4,6 @@ import { Button } from 'ui-library'
 
 import { Layout } from '../components/Layout'
 import { useQuiz } from '../context/QuizContext'
-
 import type { QuizMode } from '../types'
 
 const MODE_LABELS: Record<QuizMode, string> = {
