@@ -15,7 +15,12 @@ export const quizService = {
       return Array.isArray(parsed) ? parsed : []
     } catch (error) {
       console.error('Ошибка чтения викторин из localStorage:', error)
-      localStorage.removeItem(QUIZZES_KEY)
+
+      try {
+        localStorage.removeItem(QUIZZES_KEY)
+      } catch {
+        // Игнорируем, если доступ к localStorage полностью заблокирован
+      }
 
       return []
     }
@@ -41,7 +46,12 @@ export const quizService = {
       return Array.isArray(parsed) ? parsed : []
     } catch (error) {
       console.error('Ошибка чтения рекордов из localStorage:', error)
-      localStorage.removeItem(RECORDS_KEY)
+
+      try {
+        localStorage.removeItem(RECORDS_KEY)
+      } catch {
+        // Игнорируем, если доступ к localStorage полностью заблокирован
+      }
 
       return []
     }

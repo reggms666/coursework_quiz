@@ -45,6 +45,7 @@ export const UserPlayPage = () => {
     for (let i = currentIdx + 1; i < quiz.questions.length; i++) {
       if (answers[i] === null) return i
     }
+
     for (let i = 0; i < quiz.questions.length; i++) {
       if (answers[i] === null) return i
     }
